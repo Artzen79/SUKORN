@@ -19,8 +19,8 @@ type Quote = {
 };
 
 const PAYMENT_OPTIONS = [
-  { id: "PROMPTPAY", title: "PromptPay QR", desc: "สแกนจ่ายทันที ยืนยันอัตโนมัติ", icon: "◈" },
-  { id: "BANK_TRANSFER", title: "โอนเงิน", desc: "โอนแล้วแนบสลิป รอร้านตรวจสอบ", icon: "◇" },
+  { id: "PROMPTPAY", title: "PromptPay QR", desc: "สแกนจ่ายทันที ยืนยันอัตโนมัติ" },
+  { id: "BANK_TRANSFER", title: "โอนเงิน", desc: "โอนแล้วแนบสลิป รอร้านตรวจสอบ" },
 ] as const;
 
 export default function CheckoutPage() {
@@ -223,7 +223,7 @@ export default function CheckoutPage() {
                     paymentMethod === opt.id ? "border-gold-500 bg-gold-500/10" : "border-gold-500/20 bg-cream-100 hover:border-gold-500/40"
                   )}
                 >
-                  <span className="text-2xl text-gold-600">{opt.icon}</span>
+                  <span className="text-2xl text-gold-600">{paymentMethod === opt.id ? "◈" : "◇"}</span>
                   <p className="mt-2 font-display font-medium text-espresso-950">{opt.title}</p>
                   <p className="text-xs font-light text-ink-500">{opt.desc}</p>
                 </button>
