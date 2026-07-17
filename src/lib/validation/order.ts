@@ -5,11 +5,19 @@ const ingredientLineSchema = z.object({
   quantity: z.number().int().positive(),
 });
 
+const selectedOptionSchema = z.object({
+  groupId: z.string().min(1),
+  optionId: z.string().min(1),
+});
+
 const cartItemSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("SET"),
     productId: z.string().min(1),
     quantity: z.number().int().positive(),
+    // client-supplied for convenience only — server re-derives the price from
+    // its own option catalog (order-service.ts), never trusts this directly.
+    selectedOptions: z.array(selectedOptionSchema).optional(),
   }),
   z.object({
     kind: z.literal("CUSTOM"),

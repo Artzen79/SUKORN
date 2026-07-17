@@ -61,18 +61,12 @@ function SetCard({ set, db, onPick }: { set: ComboSet; db: DbProduct | undefined
         </span>
       </div>
 
-      <div className="mt-5">
-        {priceMax ? (
-          <>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-ink-500">เริ่มต้น</p>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-3xl font-medium text-gold-600">{formatBaht(priceMin)}</span>
-              <span className="font-mono text-xs text-ink-500">ราคาขึ้นอยู่กับตัวเลือก</span>
-            </div>
-          </>
-        ) : (
-          <span className="font-mono text-3xl font-medium text-gold-600">{formatBaht(priceMin)}</span>
-        )}
+      <div className="mt-5 flex items-baseline gap-1.5">
+        <span className="font-mono text-3xl font-medium text-gold-600">
+          {formatBaht(priceMin)}
+          {priceMax && "++"}
+        </span>
+        {priceMax && <span className="font-mono text-xs text-ink-500">ราคาขึ้นอยู่กับตัวเลือก</span>}
       </div>
 
       {/* preview: first group inline */}

@@ -9,7 +9,10 @@ export type CartLine =
       name: string;
       price: number; // unit price incl. selected option extras
       quantity: number;
-      options?: string[]; // human-readable chosen options, for display
+      options?: string[]; // human-readable chosen options, for display only
+      // {groupId, optionId} pairs so the server can re-derive the real price
+      // from its own catalog at order time instead of trusting `price` above.
+      selectedOptions?: { groupId: string; optionId: string }[];
       note?: string;
     }
   | {

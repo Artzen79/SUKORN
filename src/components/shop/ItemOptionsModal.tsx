@@ -42,16 +42,16 @@ export function ItemOptionsModal({ item, onClose }: { item: AlaItem | null; onCl
   }, [item]);
 
   const chosen = useMemo(() => {
-    if (!item) return [] as { name: string; price: number }[];
-    const out: { name: string; price: number }[] = [];
+    if (!item) return [] as { groupId: string; optionId: string; name: string; price: number }[];
+    const out: { groupId: string; optionId: string; name: string; price: number }[] = [];
     for (const g of item.options ?? []) {
       if (g.type === "single") {
         const o = g.options.find((x) => x.id === single[g.id]);
-        if (o) out.push({ name: o.name, price: o.price ?? 0 });
+        if (o) out.push({ groupId: g.id, optionId: o.id, name: o.name, price: o.price ?? 0 });
       } else {
         for (const id of multi[g.id] ?? []) {
           const o = g.options.find((x) => x.id === id);
-          if (o) out.push({ name: o.name, price: o.price ?? 0 });
+          if (o) out.push({ groupId: g.id, optionId: o.id, name: o.name, price: o.price ?? 0 });
         }
       }
     }
@@ -82,6 +82,7 @@ export function ItemOptionsModal({ item, onClose }: { item: AlaItem | null; onCl
       price: unitPrice,
       quantity: qty,
       options: chosen.map((o) => o.name),
+      selectedOptions: chosen.map((o) => ({ groupId: o.groupId, optionId: o.optionId })),
       note: note.trim() || undefined,
     });
     onClose();

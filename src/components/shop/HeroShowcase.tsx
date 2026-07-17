@@ -134,7 +134,7 @@ export function HeroShowcase() {
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <span className="h-[2px] w-16 bg-gold-400 sm:w-24" />
                   <span className="font-mono text-2xl font-medium text-gold-300 sm:text-3xl">
-                    {formatBaht(set.priceMin)} – {formatBaht(set.priceMax)}
+                    {formatBaht(set.priceMin)}++
                   </span>
                   <span className="font-body text-sm font-light text-cream-200/70">{set.serves}</span>
                 </div>

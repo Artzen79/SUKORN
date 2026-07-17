@@ -3,10 +3,41 @@ import { AppError } from "@/lib/errors";
 import { haversineKm } from "@/lib/geo";
 import { calcShippingFee, calcCouponDiscount, round2 } from "@/lib/pricing";
 import { calcPointsEarned, calcPointsDiscount, maxRedeemablePoints } from "@/lib/points";
+import { SETS, setOptions } from "@/lib/sets-data";
+import { ALA_CARTE } from "@/lib/alacarte-data";
+import type { AlaOptionGroupFull } from "@/lib/alacarte-data";
 import type { CartQuoteInput, CreateOrderInput } from "@/lib/validation/order";
 
 const STORE_LAT = Number(process.env.STORE_LAT ?? "13.7563");
 const STORE_LNG = Number(process.env.STORE_LNG ?? "100.5018");
+
+/** Every priced option group a given combo-set or à la carte product offers —
+ *  the source of truth for surcharges, so a client can only ever add what's
+ *  actually on the menu at the price actually on the menu. */
+export function optionCatalogFor(productId: string): AlaOptionGroupFull[] {
+  const set = SETS.find((s) => s.id === productId);
+  if (set) return setOptions(set.category);
+  for (const group of ALA_CARTE) {
+    const item = group.items.find((i) => i.id === productId);
+    if (item) return item.options ?? [];
+  }
+  return [];
+}
+
+/** Prices the option choices sent for one SET line against the real catalog —
+ *  unknown group/option ids are silently dropped rather than trusted. */
+export function priceSelectedOptions(productId: string, selected: { groupId: string; optionId: string }[] | undefined) {
+  const catalog = optionCatalogFor(productId);
+  const picked: { productId: string; name: string; price: number; quantity: number }[] = [];
+  let total = 0;
+  for (const sel of selected ?? []) {
+    const opt = catalog.find((g) => g.id === sel.groupId)?.options.find((o) => o.id === sel.optionId);
+    if (!opt) continue;
+    total += opt.price ?? 0;
+    picked.push({ productId: sel.optionId, name: opt.name, price: opt.price ?? 0, quantity: 1 });
+  }
+  return { total, picked };
+}
 
 type ResolvedLine = {
   productId: string;
@@ -48,7 +79,11 @@ async function resolveItems(items: CartQuoteInput["items"]) {
       if (!product || !product.isAvailable || product.type !== "FIXED_SET") {
         throw new AppError("ไม่พบชุดสินค้าที่เลือก หรือสินค้าปิดการขาย", 400);
       }
-      const price = Number(product.price);
+      // base DB price + whatever chosen options actually cost per the catalog —
+      // this is the fix: previously any equipment/fuel/topping surcharge shown
+      // in the cart was silently dropped here and only the bare base price billed.
+      const { total: optionsTotal, picked } = priceSelectedOptions(item.productId, item.selectedOptions);
+      const price = round2(Number(product.price) + optionsTotal);
       addRequired(product.id, item.quantity);
       lines.push({
         productId: product.id,
@@ -56,7 +91,7 @@ async function resolveItems(items: CartQuoteInput["items"]) {
         price,
         quantity: item.quantity,
         subtotal: round2(price * item.quantity),
-        customIngredients: null,
+        customIngredients: picked.length > 0 ? picked : null,
       });
     } else {
       let unitPrice = 0;
