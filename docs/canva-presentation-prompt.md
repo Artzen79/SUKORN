@@ -1,75 +1,93 @@
-# Prompt สำหรับสร้างสไลด์พรีเซนต์เว็บ (Canva)
+﻿# Prompt สำหรับสร้างสไลด์พรีเซนต์เว็บ (Canva)
 
-วาง prompt นี้ใน Canva AI (Magic Design / Canva Docs → Create with AI) แล้วปรับได้ตามต้องการ
-
----
-
-## PROMPT (คัดลอกทั้งหมด)
-
-```
-สร้างสไลด์พรีเซนเทชันแนะนำเว็บแอปสั่งอาหารเดลิเวอรี่ ชื่อร้าน "SUKORN NONMA"
-(สุกรนอนมา) — ร้านหมูกระทะ/ชาบูเดลิเวอรี่ ธีมภาพลักษณ์หรูหรา "gold-on-charcoal"
-โทนสี น้ำตาลเข้ม-ทอง-ครีม ฟอนต์ดูพรีเมียม สไตล์ fine-dining ไม่ใช่ฟาสต์ฟู้ด
-
-โครงสร้าง 10 สไลด์ ตามลำดับการใช้งานจริงของลูกค้า (ไม่รวมส่วนแอดมิน):
-
-สไลด์ 1 — หน้าปก
-ชื่อร้าน SUKORN NONMA, แท็กไลน์ "หมูกระทะ & ชาบูเดลิเวอรี่ระดับพรีเมียม"
-ภาพพื้นหลังโทนถ่านร้อน/ควันลอย ดูหรูมีระดับ
-
-สไลด์ 2 — หน้าแรก (Landing Experience)
-อธิบาย Hero แบบ full-screen cinematic scroll: ผู้ใช้เลื่อนดูรูปอาหารทีละเซ็ต
-เต็มจอ พร้อมชื่อร้านลอยทับ, เอฟเฟกต์ zoom/blur เปลี่ยนภาพนุ่มนวล ไม่มีเมนูกวนใจ
-จบด้วยปุ่ม "เข้าสู่ร้าน" เมื่อเลื่อนถึงรูปสุดท้าย
-
-สไลด์ 3 — เลือกจากเซ็ตสำเร็จรูป
-แสดงเซ็ตหมูกระทะ/ชาบู 3 ไซส์ (S/M/L) พร้อมรูปอาหารจริง ราคาเริ่มต้นแบบ "199++"
-ป้าย "ขายดีที่สุด" การ์ดกดดูวัตถุดิบทั้งหมดในเซ็ตได้ (น้ำหนัก/จำนวนต่อรายการ)
-
-สไลด์ 4 — ระบบสร้างเซ็ตเอง (จุดเด่นหลัก เน้นเป็นพิเศษ)
-อธิบายละเอียด: ผู้ใช้เลือกโหมด หมูกระทะ หรือ ชาบู ก่อน จากนั้นเลือกอุปกรณ์
-(เช่น เตาถ่าน ยืม-คืนมัดจำ หรือซื้อขาด) เลือกเชื้อเพลิง จากนั้นไล่เลือกวัตถุดิบ
-ทีละหมวดหมู่ (เนื้อสัตว์ ทะเล ผัก เส้น น้ำจิ้ม เครื่องดื่ม) แบบ tap เพิ่ม-ลดจำนวน
-มีแผงสรุปด้านข้างแบบเรียลไทม์ (LIVE) โชว์ราคารวม น้ำหนักรวม แคลอรี่รวม และ
-คำนวณ "ต่อคน" อัตโนมัติ พร้อมกดดูสรุปย้อนหลังก่อนใส่ตะกร้า — ชูจุดว่านี่คือ
-ระบบที่ยืดหยุ่นที่สุดในตลาด ลูกค้าออกแบบมื้ออาหารได้เองทุกรายละเอียด
-
-สไลด์ 5 — เมนูเสริม (ของกินเล่น เครื่องดื่ม ของหวาน)
-สั่งแยกได้โดยไม่ต้องผูกกับเซ็ต แต่ละรายการมี popup ตัวเลือกแบบแอปส่งอาหาร
-(ไซส์ ความหวาน น้ำแข็ง หลอด ท็อปปิ้ง ความเผ็ด) พร้อมช่องหมายเหตุถึงร้าน
-
-สไลด์ 6 — ตะกร้าสินค้า
-แสดงตะกร้าแบบ slide-in ทางขวา สรุปรายการ ตัวเลือกที่เลือกแต่ละชิ้น ราคารวม
-ปุ่มปรับจำนวนแบบ stepper ปุ่ม "ดูสรุปน้ำหนัก & แคลอรี่" แยกก่อนไปจ่ายเงิน
-
-สไลด์ 7 — ที่อยู่จัดส่งด้วยแผนที่จริง
-ระบบปักหมุดตำแหน่งจัดส่งบนแผนที่แบบลาก-วาง มีปุ่ม "ใช้ตำแหน่งปัจจุบัน" (GPS)
-คำนวณระยะทาง+ค่าส่งอัตโนมัติ จัดการที่อยู่หลายที่อยู่ได้ ตั้งที่อยู่หลักได้
-
-สไลด์ 8 — ชำระเงิน
-เลือกจ่ายผ่าน PromptPay QR (นับถอยหลังหมดอายุ) หรือโอนเงินแนบสลิป
-สรุปยอด ส่วนลดคูปอง แต้มสะสมที่ใช้ได้ แบบ real-time ก่อนกดยืนยัน
-
-สไลด์ 9 — ติดตามสถานะออเดอร์แบบเรียลไทม์
-timeline สถานะออเดอร์ (รอรับ → ยืนยัน → เตรียม → จัดส่ง → สำเร็จ) อัปเดตสด
-ผ่าน WebSocket พร้อมประมาณเวลาถึง (ETA) จากระยะทาง ข้อมูลไรเดอร์ ปุ่มยกเลิก/
-ยืนยันรับสินค้า
-
-สไลด์ 10 — ปิดท้าย
-สรุปจุดขาย: ออกแบบเองได้ทุกจาน · แผนที่จริง · ติดตามสด · ธีมพรีเมียม
-ข้อความปิดท้าย "สั่งง่าย อร่อยครบ ส่งถึงบ้าน" พร้อม call-to-action
-
-โทนการนำเสนอ: หรูหรา สะอาดตา ให้ภาพ mockup/screenshot มือถือ-เดสก์ท็อป
-ประกอบทุกสไลด์ ใช้สีทอง (#C8A24C) เป็นสีเน้นหลักตัดกับพื้นน้ำตาลเข้ม/ครีม
-```
+ไฟล์นี้เป็น prompt ที่ปรับให้ Canva AI สร้างสไลด์แนะนำเว็บแอปสั่งอาหารเดลิเวอรี่
+"SUKORN NONMA" ให้ใกล้เคียงกับเว็บจริงที่สุด — รวมคำสั่งสไตล์ สี ฟอนต์ และคำแนะนำ
+การแนบ screenshot จากเว็บจริงเพื่อความสมจริง
 
 ---
 
-## หมายเหตุการใช้งาน
+## PROMPT (คัดลอกทั้งหมด หรือวางทีละสไลด์ตามข้อจำกัดของ Canva)
 
-- ถ้า Canva AI ไม่รับ prompt ยาวขนาดนี้ทีเดียว ให้แบ่งวางทีละสไลด์ (คัดลอกแต่ละ
-  "สไลด์ N —" ไปสร้างทีละหน้า)
-- แนบ screenshot จริงจากเว็บประกอบแต่ละสไลด์จะสมจริงกว่าให้ AI วาดมือ:
-  หน้าแรก, `/shop` แท็บ "สร้างเซ็ตเอง", ตะกร้า, `/checkout`, `/orders/[id]`
-- โทนสี: espresso `#0E0B09`/`#150F0C`, gold `#C8A24C`, cream `#F4EDE0`,
-  copper `#B5542E` — ใส่ให้ Canva เพื่อให้จานสีตรงกับเว็บจริง
+```
+Goal: สร้างชุดสไลด์พรีเซนเทชัน 10 หน้า แนะนำเว็บแอปสั่งอาหารเดลิเวอรี่ "SUKORN NONMA".
+Tone & Visuals:
+- หรูหรา (fine-dining), เรียบ ทันสมัย และอบอุ่น ไม่ใช่ฟาสต์ฟู้ด
+- พาเลตสีหลัก: espresso #0E0B09 / #150F0C (พื้น), gold #C8A24C (accent), cream #F4EDE0 (พื้นรอง), copper #B5542E (secondary)
+- ฟอนต์แนะนำ: หัวเรื่อง serif พรีเมียม (เช่น Playfair Display, Abril Fatface) ข้อความปกติใช้ humanist sans (เช่น Inter, Lato)
+- ใช้ภาพ mockup/screenshot มือถือ + เดสก์ท็อป ร่วมกับภาพอาหารถ่ายจริง
+- ไอคอนและกราฟิก: ใช้เส้นเรียบ สีทอง/ครีม มีช่องว่าง ( generous whitespace )
+
+Layout rules:
+- ให้แต่ละสไลด์มีหัวเรื่องสั้น, ภาพหลัก (mockup หรือ photo), คำอธิบายสั้น 1-2 บรรทัด, และ call-to-action สั้น
+- ให้ผลลัพธ์สองเวอร์ชันต่อสไลด์: 1) mobile-first mockup (มือถือ) 2) desktop hero (กว้าง)
+- เน้น readability: contrast สูงระหว่างข้อความทอง/ครีมกับพื้นมืด
+
+Data to include (use exact UI labels from the web where possible):
+- เมนู: เซ็ตหมูกระทะ/ชาบู 3 ขนาด (S/M/L) พร้อมป้าย "ขายดีที่สุด" และราคาเริ่มต้นแบบ "199++"
+- ระบบสร้างเซ็ตเอง: แสดง workflow (เลือกโหมด -> เลือกอุปกรณ์ -> เลือกวัตถุดิบเป็นหมวด -> live-summary ข้างขวา)
+- ตะกร้า: slide-in ทางขวา, stepper จำนวน, ปุ่มดูสรุปน้ำหนัก & แคลอรี่
+- แผนที่: ปักหมุด, ปุ่ม "ใช้ตำแหน่งปัจจุบัน", คำนวณค่าส่งแบบเรียลไทม์
+- ชำระเงิน: PromptPay QR พร้อม countdown, แนบสลิปโอน
+- ติดตามออเดอร์: timeline สถานะ + ETA
+
+Slide-by-slide brief (ให้ Canva สร้างตามนี้):
+
+1) Cover
+- Title: SUKORN NONMA
+- Tagline: "หมูกระทะ & ชาบูเดลิเวอรี่ระดับพรีเมียม"
+- Visual: dark charcoal background, subtle smoke texture, centered gold logotype, mobile mockup inset (optional)
+
+2) Landing / Hero
+- Show full-screen cinematic carousel of product sets, smooth zoom/blur transitions
+- Large floating brand name and single CTA: "เข้าสู่ร้าน"
+
+3) Ready-made Sets
+- Cards for S / M / L with real-food photos, price label "199++", a "Best seller" badge on one card
+- Each card shows a quick list of included items (short bullet)
+
+4) Build-Your-Own (key feature)
+- Diagram / step flow: Mode -> Equipment -> Fuel -> Ingredient categories (Meat / Seafood / Veg / Noodles / Sauces / Drinks)
+- Live summary panel (price, total weight, calories, per-person) on the right
+- Emphasize tap-to-add, quantity steppers, review-before-checkout
+
+5) Add-ons
+- List snacks, drinks, desserts with option popups (size, sweetness, ice, toppings, spice)
+
+6) Cart
+- Slide-in cart UI from right, show line items, options, steppers, subtotal, buttons: "ดูสรุปน้ำหนัก & แคลอรี่", "ชำระเงิน"
+
+7) Delivery Address + Map
+- Interactive map with draggable pin, "Use current location" button, distance and shipping fee calculation
+
+8) Payment
+- PromptPay QR with countdown badge, upload slip option, coupon/points field showing real-time totals
+
+9) Order Tracking
+- Live timeline: Pending → Confirmed → Preparing → Out for delivery → Delivered
+- ETA calculation based on distance and rider status (show map + rider dot)
+
+10) Closing / CTA
+- Summary of key selling points: "ออกแบบเองได้ทุกจาน · แผนที่จริง · ติดตามสด · ธีมพรีเมียม"
+- CTA: "สั่งเลย — พร้อมส่งถึงบ้าน"
+
+Practical instructions for Canva:
+- ถ้า prompt ยาวเกิน ให้วางทีละสไลด์ (คัดลอกเฉพาะส่วน "N) <title>" สำหรับแต่ละหน้า)
+- แนบ screenshot จริงจากเว็บเพื่อ realism: `http://localhost:3100/shop`, `/shop` tab "สร้างเซ็ตเอง", cart overlay, `/checkout`, `/orders/{id}`
+- ส่งภาพขนาดมือถือ (375x812) และ desktop (1440x900) เป็น mockup inputs ถ้า Canva รองรับ
+
+Assets & exact style tokens:
+- Colors: #0E0B09, #150F0C, #C8A24C, #F4EDE0, #B5542E
+- Brand fonts: Playfair Display (headings), Inter (body)
+- Use real food photography, not illustrations, for product imagery
+
+Notes to designer/AI: Preserve accessibility (contrast), avoid overcrowding, give breathing room.
+```
+
+---
+
+## หมายเหตุการใช้งาน (สรุปสั้น)
+- ถ้า Canva AI ไม่รับทั้งหมด ให้วางทีละสไลด์ตามหัวข้อ (1–10)
+- แนบ screenshot ของหน้าเว็บจริงเพื่อให้ภาพผลลัพธ์เหมือนเว็บมากขึ้น: ใช้หน้าทดสอบที่ `http://localhost:3100/shop`, `/checkout`, `/orders/[id]`
+- ปรับขนาด mockup เป็นมือถือ (375x812) และ desktop (1440x900) เมื่อแนบ
+
+ไฟล์นี้ผมแก้ให้ prompt ระบุสี ฟอนต์ และคำสั่งเชิง UI ชัดเจนขึ้น — ถ้าต้องการให้ผมแบ่งเป็น 10 prompt แยกไฟล์หรือสร้างตัวอย่างข้อความสั้นสำหรับแต่ละสไลด์ บอกได้เลยครับ
