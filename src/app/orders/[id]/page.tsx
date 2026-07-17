@@ -319,7 +319,7 @@ export default function OrderTrackingPage() {
       {/* cancel modal */}
       {showCancelModal &&
         createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-espresso-950/70 backdrop-blur-sm" onClick={() => !cancelling && setShowCancelModal(false)} />
             <div className="relative w-full max-w-md rounded-3xl border border-gold-500/30 bg-cream-50 p-6 shadow-2xl">
               <h2 className="font-display text-xl font-normal text-espresso-950">ยกเลิกออเดอร์</h2>
@@ -357,7 +357,7 @@ export default function OrderTrackingPage() {
 
       {showCompleteModal &&
         createPortal(
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-espresso-950/70 backdrop-blur-sm" onClick={() => !completing && setShowCompleteModal(false)} />
             <div className="relative w-full max-w-md rounded-3xl border border-gold-500/30 bg-cream-50 p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
               <h2 className="font-display text-xl font-normal text-espresso-950">ยืนยันการรับสินค้า</h2>
