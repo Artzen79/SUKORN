@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { StatusTimeline } from "@/components/order/StatusTimeline";
@@ -47,6 +47,7 @@ function fmtTime(iso: string) {
 
 export default function OrderTrackingPage() {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [pulse, setPulse] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -123,7 +124,7 @@ export default function OrderTrackingPage() {
       return;
     }
     setShowCompleteModal(false);
-    load();
+    router.push("/shop");
   };
 
   if (!order) return <p className="py-24 text-center font-light text-ink-500">กำลังโหลด…</p>;
@@ -298,7 +299,10 @@ export default function OrderTrackingPage() {
       )}
 
       <div className="flex justify-center pb-8">
-        <Link href="/orders" className="text-sm text-gold-600 hover:text-gold-500">
+        <Link
+          href="/orders"
+          className="rounded-full border border-gold-500/40 px-5 py-2 text-sm font-medium text-espresso-950 transition-colors hover:bg-gold-500/10"
+        >
           ← ดูออเดอร์ทั้งหมด
         </Link>
       </div>

@@ -42,3 +42,6 @@ next-env.d.ts
 .antigravity-ide
 .idea
 .vscode
+
+.vercel
+.env*

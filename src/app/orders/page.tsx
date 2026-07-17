@@ -90,6 +90,17 @@ export default function OrdersListPage() {
           </Link>
         ))}
       </div>
+
+      {orders != null && orders.length > 0 && (
+        <div className="flex justify-center pb-8 pt-8">
+          <Link
+            href="/shop"
+            className="rounded-full border border-gold-500/40 px-5 py-2 text-sm font-medium text-espresso-950 transition-colors hover:bg-gold-500/10"
+          >
+            ← กลับไปเลือกเมนู
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

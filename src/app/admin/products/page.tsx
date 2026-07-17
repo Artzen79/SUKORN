@@ -50,6 +50,23 @@ export default function AdminProductsPage() {
   const [filter, setFilter] = useState<"ALL" | "FIXED_SET" | "INGREDIENT">("ALL");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [seeding, setSeeding] = useState(false);
+
+  const ingredientCount = products.filter((p) => p.type === "INGREDIENT").length;
+
+  const seedIngredients = async () => {
+    setSeeding(true);
+    setMsg("");
+    const res = await fetch("/api/admin/seed-ingredients", { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    setSeeding(false);
+    if (!res.ok) {
+      setMsg(data.error ?? "เติมวัตถุดิบไม่สำเร็จ");
+      return;
+    }
+    setMsg(`เติมแล้ว ${data.ingredients} วัตถุดิบ / ${data.categories} หมวดหมู่`);
+    load();
+  };
 
   const load = () =>
     fetch("/api/admin/products")
@@ -137,11 +154,23 @@ export default function AdminProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-gold-600">Menu</p>
-        <h1 className="mt-1 font-display text-3xl font-normal text-espresso-950">เมนู & สินค้า</h1>
-        <p className="mt-1 text-sm font-light text-ink-500">{products.length} รายการในฐานข้อมูล</p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.4em] text-gold-600">Menu</p>
+          <h1 className="mt-1 font-display text-3xl font-normal text-espresso-950">เมนู & สินค้า</h1>
+          <p className="mt-1 text-sm font-light text-ink-500">{products.length} รายการในฐานข้อมูล</p>
+        </div>
+        {ingredientCount === 0 && (
+          <button
+            onClick={seedIngredients}
+            disabled={seeding}
+            className="rounded-full bg-gold-600 px-5 py-2 text-sm font-medium text-espresso-950 shadow-sm transition-colors hover:bg-gold-500 disabled:opacity-50"
+          >
+            {seeding ? "กำลังเติม…" : "⚡ เติมวัตถุดิบ 53 รายการ (ครั้งเดียว)"}
+          </button>
+        )}
       </div>
+      {msg && <p className="text-sm text-gold-600">{msg}</p>}
 
       {/* editor */}
       <form onSubmit={save} className="rounded-2xl border border-gold-500/25 bg-cream-50 p-5">
@@ -227,7 +256,6 @@ export default function AdminProductsPage() {
           >
             {busy ? "กำลังบันทึก…" : editing ? "บันทึกการแก้ไข" : "เพิ่มเมนู"}
           </button>
-          {msg && <span className="text-sm text-gold-600">{msg}</span>}
         </div>
       </form>
 
