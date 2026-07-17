@@ -53,6 +53,7 @@ export default function OrderTrackingPage() {
   const [cancelReason, setCancelReason] = useState("");
   const [cancelling, setCancelling] = useState(false);
   const [completing, setCompleting] = useState(false);
+  const [showCompleteModal, setShowCompleteModal] = useState(false);
 
   const load = useCallback(() => {
     fetch(`/api/orders/${id}`)
@@ -110,7 +111,6 @@ export default function OrderTrackingPage() {
   };
 
   const handleComplete = async () => {
-    if (!confirm("คุณได้รับสินค้าเรียบร้อยแล้วใช่หรือไม่?")) return;
     setCompleting(true);
     const res = await fetch(`/api/orders/${id}/complete`, {
       method: "POST",
@@ -122,6 +122,7 @@ export default function OrderTrackingPage() {
       alert(data.error || "ยืนยันรับสินค้าไม่สำเร็จ");
       return;
     }
+    setShowCompleteModal(false);
     load();
   };
 
@@ -152,7 +153,7 @@ export default function OrderTrackingPage() {
           <div className="mt-5 flex justify-center border-t border-gold-500/10 pt-4">
             <button
               type="button"
-              onClick={handleComplete}
+              onClick={() => setShowCompleteModal(true)}
               disabled={completing}
               className="w-full max-w-sm rounded-xl bg-gold-600 py-3 text-center font-display text-sm font-medium text-cream-100 shadow-sm transition-all hover:bg-gold-500 active:scale-[0.98] disabled:opacity-50"
             >
@@ -347,6 +348,38 @@ export default function OrderTrackingPage() {
                   className="flex-1 rounded-xl bg-copper-500/10 py-2 font-medium text-copper-600 hover:bg-copper-500/20 disabled:opacity-50"
                 >
                   {cancelling ? "กำลังยกเลิก…" : "ยกเลิกออเดอร์"}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {showCompleteModal &&
+        createPortal(
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-espresso-950/70 backdrop-blur-sm" onClick={() => !completing && setShowCompleteModal(false)} />
+            <div className="relative w-full max-w-md rounded-3xl border border-gold-500/30 bg-cream-50 p-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+              <h2 className="font-display text-xl font-normal text-espresso-950">ยืนยันการรับสินค้า</h2>
+              <p className="mt-2 text-sm font-light text-ink-500">
+                คุณได้รับอาหารและสินค้าจากไรเดอร์ ครบถ้วนและเรียบร้อยแล้วใช่หรือไม่?
+              </p>
+              <div className="mt-6 flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowCompleteModal(false)}
+                  disabled={completing}
+                  className="flex-1 rounded-xl border border-gold-500/25 py-2 text-sm font-medium text-espresso-950 hover:bg-cream-100 disabled:opacity-50 transition-colors"
+                >
+                  ยังไม่ได้รับ / ยกเลิก
+                </button>
+                <button
+                  type="button"
+                  onClick={handleComplete}
+                  disabled={completing}
+                  className="flex-1 rounded-xl bg-gold-600 py-2 text-sm font-medium text-cream-100 hover:bg-gold-500 shadow-sm transition-all active:scale-[0.98] disabled:opacity-50"
+                >
+                  {completing ? "กำลังยืนยัน…" : "✓ ได้รับแล้ว"}
                 </button>
               </div>
             </div>
