@@ -52,6 +52,7 @@ export default function OrderTrackingPage() {
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelling, setCancelling] = useState(false);
+  const [completing, setCompleting] = useState(false);
 
   const load = useCallback(() => {
     fetch(`/api/orders/${id}`)
@@ -108,6 +109,22 @@ export default function OrderTrackingPage() {
     load();
   };
 
+  const handleComplete = async () => {
+    if (!confirm("คุณได้รับสินค้าเรียบร้อยแล้วใช่หรือไม่?")) return;
+    setCompleting(true);
+    const res = await fetch(`/api/orders/${id}/complete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    });
+    setCompleting(false);
+    if (!res.ok) {
+      const data = await res.json();
+      alert(data.error || "ยืนยันรับสินค้าไม่สำเร็จ");
+      return;
+    }
+    load();
+  };
+
   if (!order) return <p className="py-24 text-center font-light text-ink-500">กำลังโหลด…</p>;
 
   const eta = order.status === "DELIVERING" || order.status === "PREPARING" || order.status === "CONFIRMED" ? etaRange(order.distanceKm) : null;
@@ -130,6 +147,18 @@ export default function OrderTrackingPage() {
             คาดว่าจะถึงใน {eta.low}–{eta.high} นาที
             {order.distanceKm != null && ` · ระยะทาง ${order.distanceKm.toFixed(1)} กม.`}
           </p>
+        )}
+        {order.status === "DELIVERING" && (
+          <div className="mt-5 flex justify-center border-t border-gold-500/10 pt-4">
+            <button
+              type="button"
+              onClick={handleComplete}
+              disabled={completing}
+              className="w-full max-w-sm rounded-xl bg-gold-600 py-3 text-center font-display text-sm font-medium text-cream-100 shadow-sm transition-all hover:bg-gold-500 active:scale-[0.98] disabled:opacity-50"
+            >
+              {completing ? "กำลังยืนยัน…" : "✓ ฉันได้รับสินค้าแล้ว"}
+            </button>
+          </div>
         )}
       </section>
 
