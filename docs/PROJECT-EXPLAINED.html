@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<title>SUKORN NONMA — เอกสารอธิบายโปรเจกต์</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Leelawadee UI", "Tahoma", "Segoe UI", "Noto Sans Thai", sans-serif;
+    color: #22201d;
+    font-size: 11.5pt;
+    line-height: 1.65;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* cover block */
+  .cover {
+    padding: 56px 0 28px;
+    border-bottom: 3px solid #C8A24C;
+    margin-bottom: 28px;
+  }
+  .cover .eyebrow {
+    font-family: "Consolas", monospace;
+    font-size: 10pt;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #A9863A;
+    margin: 0 0 10px;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    margin: 0 0 6px;
+    color: #16110C;
+    letter-spacing: 0.02em;
+  }
+  .cover h1 em { color: #A9863A; font-style: italic; }
+  .cover p.sub { font-size: 12pt; color: #57504a; margin: 0; max-width: 60ch; }
+
+  h2 {
+    font-size: 16pt;
+    color: #16110C;
+    border-left: 5px solid #C8A24C;
+    padding-left: 12px;
+    margin: 34px 0 14px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12.5pt;
+    color: #16110C;
+    margin: 22px 0 8px;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 10px; text-align: left; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  strong { color: #16110C; }
+  hr { display: none; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #ddd3c2;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #F4EDE0;
+    color: #16110C;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #FAF7F0; }
+
+  pre {
+    background: #16110C;
+    color: #EFE7D6;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-size: 9.3pt;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-family: "Consolas", "Courier New", monospace;
+    page-break-inside: avoid;
+    margin: 8px 0 16px;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    background: #F0E9DA;
+    color: #7A4A1E;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 9.6pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  .section { page-break-inside: avoid; }
+  .divider {
+    height: 1px;
+    background: #e6ddc9;
+    margin: 26px 0;
+  }
+  .callout {
+    background: #FAF5EA;
+    border-left: 4px solid #C8A24C;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 10px 0 16px;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid #e6ddc9;
+    font-size: 9pt;
+    color: #948a7c;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <p class="eyebrow">Project Documentation</p>
+  <h1>SUKORN NONMA <em>(สุกรนอนมา)</em></h1>
+  <p class="sub">เอกสารอธิบายโปรเจกต์ — เว็บแอปสั่งหมูกระทะ/ชาบูเดลิเวอรี่แบบเต็มระบบ
+  ตั้งแต่หน้าร้าน ระบบหลังบ้าน ชำระเงิน แผนที่ ไปจนถึงติดตามออเดอร์แบบเรียลไทม์</p>
+</div>
+
+<div class="section">
+<h2>1. ภาพรวม (Overview)</h2>
+<p>โปรเจกต์นี้คือเว็บแอปพลิเคชัน (ไม่ใช่แค่เว็บไซต์นิ่งๆ) เขียนด้วย <strong>Next.js</strong>
+รันทั้งฝั่งแสดงผล (frontend) และฝั่งประมวลผล/ฐานข้อมูล (backend) ในโปรเจกต์เดียว
+(เรียกว่า full-stack framework) เชื่อมกับฐานข้อมูลจริง (PostgreSQL) เก็บผู้ใช้
+สินค้า ออเดอร์ การชำระเงิน แต้มสะสม ฯลฯ</p>
+
+<p><strong>สิ่งที่ทำได้จริงในระบบ:</strong></p>
+<ul>
+  <li>ลูกค้าสมัคร/ล็อกอิน (อีเมล-รหัสผ่าน หรือ Google)</li>
+  <li>เลือกซื้อเซ็ตสำเร็จรูป หรือ <strong>จัดวัตถุดิบสร้างเซ็ตเอง</strong> ทีละหมวดหมู่</li>
+  <li>สั่งเมนูเสริม (ของกินเล่น/เครื่องดื่ม/ของหวาน) พร้อมตัวเลือกละเอียด</li>
+  <li>จัดการที่อยู่จัดส่งด้วยแผนที่จริง (ปักหมุด, GPS)</li>
+  <li>คำนวณค่าส่งจากระยะทางจริง, ใช้คูปอง/แต้มสะสม</li>
+  <li>ชำระเงินผ่าน PromptPay QR หรือโอนเงินแนบสลิป</li>
+  <li>ติดตามสถานะออเดอร์แบบเรียลไทม์ (อัปเดตสดไม่ต้องรีเฟรชหน้า)</li>
+  <li>แอดมินจัดการสินค้า/ราคา/สต็อก/ผู้ใช้/สิทธิ์/ตรวจสลิป/ดูสถิติร้าน</li>
+</ul>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>2. เทคโนโลยีที่ใช้ (Tech Stack)</h2>
+<table>
+  <thead><tr><th>ส่วน</th><th>เทคโนโลยี</th><th>ใช้ทำอะไร</th></tr></thead>
+  <tbody>
+    <tr><td>Framework หลัก</td><td><strong>Next.js 15</strong> (App Router)</td><td>ทั้งหน้าเว็บ (pages) และ API (route handlers) อยู่ในโปรเจกต์เดียว</td></tr>
+    <tr><td>ภาษา</td><td><strong>TypeScript</strong></td><td>JavaScript ที่มีการตรวจชนิดข้อมูล ลดบั๊กตอนเขียนโค้ด</td></tr>
+    <tr><td>UI Library</td><td><strong>React 19</strong></td><td>สร้างหน้าจอเป็นชิ้นส่วน (component) นำกลับมาใช้ซ้ำได้</td></tr>
+    <tr><td>CSS</td><td><strong>Tailwind CSS</strong></td><td>เขียนสไตล์ด้วย utility class แทนเขียนไฟล์ CSS แยก</td></tr>
+    <tr><td>ฐานข้อมูล</td><td><strong>PostgreSQL</strong></td><td>เก็บข้อมูลจริงถาวร (ผู้ใช้, ออเดอร์, สินค้า ฯลฯ)</td></tr>
+    <tr><td>ORM</td><td><strong>Prisma</strong></td><td>เขียนโค้ด TypeScript คุยกับฐานข้อมูลแทน SQL ดิบ + จัดการ migration</td></tr>
+    <tr><td>ยืนยันตัวตน</td><td><strong>NextAuth.js v5</strong> (Auth.js)</td><td>ระบบล็อกอิน รองรับ Google OAuth + อีเมล/รหัสผ่าน (เข้ารหัสด้วย bcrypt)</td></tr>
+    <tr><td>จัดการ state ฝั่ง client</td><td><strong>Zustand</strong></td><td>เก็บสถานะตะกร้าสินค้า (เบากว่า Redux มาก) + บันทึกลง localStorage อัตโนมัติ</td></tr>
+    <tr><td>Validation</td><td><strong>Zod</strong></td><td>ตรวจสอบรูปแบบข้อมูลที่ส่งเข้า API ว่าถูกต้องก่อนใช้งานจริง</td></tr>
+    <tr><td>Real-time</td><td><strong>Socket.io</strong></td><td>ส่งอัปเดตสถานะออเดอร์แบบสดจากเซิร์ฟเวอร์ไปเบราว์เซอร์ทันที</td></tr>
+    <tr><td>แผนที่</td><td><strong>Leaflet</strong> + OpenStreetMap/CARTO</td><td>โหลดผ่าน CDN ตอนรัน ไม่ต้องขอ API key เหมือน Google Maps</td></tr>
+    <tr><td>ชำระเงิน</td><td><strong>promptpay-qr</strong> + qrcode.react</td><td>สร้าง QR โค้ดพร้อมเพย์จากยอดเงินจริง</td></tr>
+    <tr><td>เก็บไฟล์</td><td><strong>Vercel Blob</strong></td><td>เก็บรูปสลิปโอนเงินที่ลูกค้าอัปโหลด</td></tr>
+    <tr><td>Deploy</td><td><strong>Vercel</strong></td><td>โฮสต์เว็บ + auto-deploy ทุกครั้งที่ push โค้ดขึ้น GitHub</td></tr>
+    <tr><td>เจนรูปอาหาร</td><td><strong>Pollinations.ai</strong> (Flux)</td><td>สคริปต์เจนรูปอาหารด้วย AI แบบฟรี ไม่ต้อง API key</td></tr>
+  </tbody>
+</table>
+<div class="callout"><strong>ทำไมเลือก Next.js:</strong> ไม่ต้องแยกโปรเจกต์ frontend/backend เป็น 2 โปรเจกต์ —
+เขียนหน้าเว็บและ API ในที่เดียวกัน มีระบบ routing จากชื่อโฟลเดอร์อัตโนมัติ
+render หน้าแรกฝั่งเซิร์ฟเวอร์ได้ (โหลดเร็ว, SEO ดี)</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>3. โครงสร้างโปรเจกต์</h2>
+<pre>src/
+  app/                    ← ทุกหน้าเว็บ + API (Next.js App Router)
+    page.tsx              ← หน้าแรก (hero เต็มจอ เลื่อนดูเซ็ตทีละอัน)
+    shop/                 ← หน้าร้าน: เลือกเซ็ต / สร้างเซ็ตเอง / เมนูเสริม
+    checkout/             ← หน้าชำระเงิน
+    orders/               ← ประวัติ + ติดตามออเดอร์
+    login/ register/      ← หน้าล็อกอิน/สมัครสมาชิก
+    admin/                ← ระบบหลังบ้าน (เฉพาะ role ADMIN)
+    rider/                ← หน้าไรเดอร์ (เฉพาะ role RIDER)
+    api/                  ← Route Handlers = ฝั่ง backend ทั้งหมด
+  components/             ← ชิ้นส่วน UI ที่ใช้ซ้ำได้
+  lib/                    ← ตรรกะ/สูตรคำนวณ/ข้อมูล ที่ไม่ใช่ UI
+  store/                  ← zustand store (ตะกร้าสินค้า)
+prisma/
+  schema.prisma           ← นิยามโครงสร้างฐานข้อมูลทั้งหมด
+  seed.ts                 ← สคริปต์ใส่ข้อมูลตั้งต้น
+public/
+  dishes/ ingredients/    ← รูปภาพอาหาร/วัตถุดิบ</pre>
+<p><strong>หลักการแบ่งไฟล์:</strong> ทุกอย่างที่เป็น "ข้อมูล/เนื้อหา" (ราคา เมนู ตัวเลือก) แยก
+ไว้ในไฟล์ <code>lib/*-data.ts</code> ต่างหากจากไฟล์ component (<code>.tsx</code>) — แก้ราคา/เพิ่มเมนู
+โดยไม่ต้องแตะโค้ดหน้าตา</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>4. โครงสร้างฐานข้อมูล (Database Schema)</h2>
+<p>ออกแบบด้วย Prisma กำหนดเป็นตาราง (model) เชื่อมความสัมพันธ์กัน:</p>
+<pre>User (ผู้ใช้)
+ ├─ role: CUSTOMER | RIDER | ADMIN
+ ├─ Address[] (ที่อยู่จัดส่งได้หลายที่)
+ ├─ Order[] (ประวัติสั่งซื้อ ในฐานะลูกค้า)
+ ├─ Order[] (งานที่รับ ในฐานะไรเดอร์)
+ └─ points (แต้มสะสม)
+
+Product (สินค้า/เมนู)
+ ├─ type: FIXED_SET (เซ็ตสำเร็จ) | INGREDIENT (วัตถุดิบเดี่ยว)
+ ├─ price, stock, imageUrl, category
+ └─ SetItem[] (ถ้าเป็นเซ็ต จะมีรายการวัตถุดิบประกอบ)
+
+Order (ออเดอร์)
+ ├─ status: PENDING → CONFIRMED → PREPARING → DELIVERING → COMPLETED (หรือ CANCELLED)
+ ├─ OrderItem[] (รายการสินค้าในออเดอร์นั้น พร้อม snapshot ราคา ณ เวลาสั่ง)
+ ├─ Payment (การชำระเงิน 1 รายการต่อ 1 ออเดอร์)
+ ├─ OrderStatusHistory[] (ประวัติการเปลี่ยนสถานะ ใครเปลี่ยนเมื่อไหร่)
+ └─ Address, User (ลูกค้า), User (ไรเดอร์ที่รับงาน)
+
+Payment (การชำระเงิน)
+ ├─ method: PROMPTPAY | BANK_TRANSFER
+ └─ status: PENDING → VERIFIED / REJECTED (แอดมินตรวจสลิป)
+
+Coupon / CouponUsage / PointTransaction / Review / Notification
+ ← ระบบส่วนลด แต้มสะสม รีวิว แจ้งเตือน</pre>
+<div class="callout"><strong>จุดสำคัญ:</strong> <code>OrderItem</code> เก็บ <strong>snapshot ราคา ณ เวลาสั่งซื้อ</strong> ไม่ใช่ดึงราคา
+ปัจจุบันของสินค้ามาโชว์ — ถ้าร้านขึ้นราคาทีหลัง ใบเสร็จเก่าจะยังโชว์ราคาที่
+ลูกค้าจ่ายจริงตอนนั้น (ไม่เปลี่ยนตามราคาปัจจุบัน)</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>5. ฟีเจอร์หลักและการทำงาน</h2>
+
+<h3>5.1 หน้าแรก — Hero แบบ Cinematic Scroll</h3>
+<p>ไม่ใช่หน้าแรกนิ่งๆ แต่เป็น "เรื่องราวที่เลื่อนดู" (scrollytelling): พื้นที่สูง
+600vh (6 เท่าจอ) ใช้ <code>position: sticky</code> ตรึงภาพไว้กลางจอ แล้วคำนวณความคืบหน้า
+การเลื่อน (scroll progress) จาก JavaScript มาสั่งให้รูปอาหารซูม/เบลอ/จางสลับกัน
+ทีละเซ็ต — ทำด้วย CSS transform ล้วนๆ ไม่ใช้ไลบรารีอนิเมชันเพิ่ม (เบา โหลดไว)</p>
+
+<h3>5.2 ระบบสร้างเซ็ตเอง (จุดเด่นของระบบ)</h3>
+<p>หน้า <code>/shop</code> แท็บ "สร้างเซ็ตเอง" (<code>SetBuilder.tsx</code>) ทำงานเป็นขั้นตอน:</p>
+<ol>
+  <li><strong>เลือกโหมด</strong> — หมูกระทะ หรือ ชาบู (แต่ละโหมดมีชุดตัวเลือกอุปกรณ์ต่างกัน)</li>
+  <li><strong>เลือกอุปกรณ์+เชื้อเพลิง</strong> — เช่น "ยืม-คืนมัดจำ" หรือ "ซื้อขาด" (มีราคาบวกเพิ่มจากราคาฐาน)</li>
+  <li><strong>เลือกวัตถุดิบทีละหมวดหมู่</strong> — ระบบดึงรายการวัตถุดิบจากฐานข้อมูลจริงผ่าน
+      <code>/api/products?type=INGREDIENT</code> แสดงเป็นการ์ดพร้อมรูป กดปุ่ม +/- ปรับจำนวน</li>
+  <li><strong>แผงสรุปสด (LIVE)</strong> — ทุกครั้งที่กด +/- ระบบคำนวณใหม่ทันทีในเบราว์เซอร์
+      (ไม่ต้องส่งไปเซิร์ฟเวอร์ทุกครั้ง): ราคารวม, น้ำหนักรวม (จากตารางข้อมูลโภชนาการ
+      <code>nutrition.ts</code>), แคลอรี่รวม, หารเฉลี่ย "ต่อคน" อัตโนมัติ</li>
+  <li>กด <strong>ใส่ตะกร้า</strong> — ข้อมูลทั้งหมด (โหมด, น้ำซุปที่เลือก, รายการวัตถุดิบ+จำนวน)
+      ถูกเก็บเป็น 1 รายการในตะกร้า (zustand store)</li>
+</ol>
+
+<h3>5.3 เซ็ตสำเร็จรูป + เมนูเสริม + ตัวเลือกแบบแอปส่งอาหาร</h3>
+<p>เซ็ตสำเร็จรูปและเมนูเสริม (ของกินเล่น/เครื่องดื่ม/ของหวาน) กดแล้วเด้ง popup
+ตัวเลือก (<code>ItemOptionsModal.tsx</code>) แบบเดียวกับแอปสั่งอาหารทั่วไป — เลือกได้ทั้ง
+แบบเลือกอย่างเดียว (เช่น ไซส์) และเลือกได้หลายอย่าง (เช่น ท็อปปิ้ง) แต่ละ
+ตัวเลือกมีราคาบวกเพิ่มของตัวเอง คำนวณราคารวมแบบสด</p>
+
+<h3>5.4 ตะกร้าสินค้า (Cart)</h3>
+<p>ใช้ <strong>Zustand</strong> (ไลบรารีจัดการ state) เก็บรายการในตะกร้า และ <strong>บันทึกอัตโนมัติ
+ลง localStorage</strong> ของเบราว์เซอร์ (ปิดแท็บแล้วเปิดใหม่ ของยังอยู่) ตะกร้าจะ
+<strong>แยกกันตามบัญชีผู้ใช้</strong> — ถ้าเครื่องเดียวกันมีคนสลับล็อกอินหลายบัญชี แต่ละคน
+จะเห็นแค่ตะกร้าของตัวเอง ไม่ปนกัน (ระบบสลับที่เก็บข้อมูลอัตโนมัติตอนล็อกอิน/ล็อกเอาต์)</p>
+
+<h3>5.5 ที่อยู่จัดส่ง + แผนที่จริง</h3>
+<p>ใช้ไลบรารี <strong>Leaflet</strong> (โหลดจาก CDN ตอนรัน ไม่ต้องติดตั้งเพิ่ม) วาดแผนที่จริง
+จาก OpenStreetMap ให้ลูกค้าลากหมุดปักตำแหน่งจัดส่ง หรือกดปุ่ม "ใช้ตำแหน่งปัจจุบัน"
+(เรียก GPS ของเบราว์เซอร์ผ่าน <code>navigator.geolocation</code>) ระบบคำนวณระยะทางจริงจากร้าน
+(สูตร <strong>Haversine</strong> — คำนวณระยะทางบนพื้นผิวโลกทรงกลม) แล้วคิดค่าส่งตามระยะทาง</p>
+
+<h3>5.6 การชำระเงิน</h3>
+<ul>
+  <li><strong>PromptPay QR</strong> — ใช้ไลบรารี <code>promptpay-qr</code> สร้างรหัสตามมาตรฐาน EMV QR
+      ของธนาคารแห่งประเทศไทย ใส่ยอดเงินจริงลงใน QR ให้สแกนจ่ายตรงยอด มีนาฬิกานับถอยหลัง 15 นาที</li>
+  <li><strong>โอนเงินแนบสลิป</strong> — ลูกค้าอัปโหลดรูปสลิป เก็บไฟล์ผ่าน <strong>Vercel Blob</strong>
+      แอดมินเข้าไปกดยืนยัน/ปฏิเสธในหน้าแอดมิน</li>
+</ul>
+<div class="callout"><strong>จุดสำคัญด้านความถูกต้องของราคา:</strong> ราคาสุดท้ายของออเดอร์ <strong>คำนวณใหม่ที่ฝั่ง
+เซิร์ฟเวอร์เสมอ</strong> โดยอ้างอิงราคาจริงจากฐานข้อมูล + แคตตาล็อกตัวเลือกที่ตั้งไว้ในโค้ด
+— ไม่เชื่อราคาที่ฝั่งเบราว์เซอร์ส่งมาตรงๆ (ป้องกันการปลอมแปลงราคา)</div>
+
+<h3>5.7 ติดตามออเดอร์แบบเรียลไทม์</h3>
+<p>ใช้ <strong>Socket.io</strong> เปิดการเชื่อมต่อค้างไว้ระหว่างเบราว์เซอร์กับเซิร์ฟเวอร์
+(WebSocket) — เมื่อแอดมิน/ไรเดอร์เปลี่ยนสถานะออเดอร์ฝั่งเซิร์ฟเวอร์ จะยิง event
+ไปหาลูกค้าที่กำลังเปิดหน้าติดตามออเดอร์นั้นอยู่ทันที <strong>ไม่ต้องกดรีเฟรชหน้าเอง</strong>
+หน้าจอแสดง timeline สถานะ (รอรับ → ยืนยัน → เตรียม → จัดส่ง → สำเร็จ) พร้อม
+ประมาณเวลาถึง (ETA) คำนวณจากระยะทางจริง</p>
+
+<h3>5.8 ระบบสิทธิ์ผู้ใช้ (Roles)</h3>
+<p>3 ระดับ: <strong>CUSTOMER</strong> (ลูกค้าทั่วไป), <strong>RIDER</strong> (ไรเดอร์ เห็นเฉพาะงานตัวเอง),
+<strong>ADMIN</strong> (จัดการร้านทั้งหมด) ป้องกันด้วย <strong>Next.js Middleware</strong> (เช็คสิทธิ์
+ก่อนเข้าหน้า <code>/admin</code> หรือ <code>/rider</code> ทุกครั้ง ไม่ใช่แค่ซ่อนปุ่ม) + เช็คซ้ำในทุก API
+endpoint ที่เกี่ยวข้อง (สองชั้น กันเข้าตรงๆ ผ่าน URL)</p>
+
+<h3>5.9 ระบบหลังบ้าน (Admin)</h3>
+<ul>
+  <li>แดชบอร์ดสรุปยอดขาย/กราฟ 14 วัน/สถานะออเดอร์/เมนูขายดี</li>
+  <li>จัดการสินค้า: เพิ่ม/แก้ไข/ลบ/เปิด-ปิดขาย ราคา รูป สต็อก</li>
+  <li>จัดการผู้ใช้: ดู/ค้นหา/เปลี่ยนสิทธิ์ (super admin เท่านั้นให้สิทธิ์แอดมินได้)</li>
+  <li>จัดการออเดอร์: เปลี่ยนสถานะ มอบหมายไรเดอร์ ตรวจสลิปโอนเงิน</li>
+</ul>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>6. การไหลของข้อมูลตอนสั่งซื้อ (Order Flow)</h2>
+<pre>1. ลูกค้าเลือกของ → เก็บใน zustand store (เบราว์เซอร์)
+2. หน้า checkout → เรียก POST /api/cart/quote
+   → เซิร์ฟเวอร์คำนวณราคาจริงใหม่ทั้งหมด (สินค้า+ตัวเลือก+ค่าส่ง+ส่วนลด+แต้ม)
+   → ส่งยอดที่ถูกต้องกลับมาแสดง
+3. ลูกค้ากดยืนยัน → POST /api/orders
+   → เซิร์ฟเวอร์: ตรวจสต็อกอีกครั้ง, หักสต็อก, สร้าง Order+OrderItem+Payment
+     ทั้งหมดในธุรกรรมเดียว (Prisma transaction — ถ้าขั้นตอนไหนพลาด
+     ยกเลิกทั้งหมด ไม่ให้ข้อมูลครึ่งๆ กลางๆ)
+4. redirect ไปหน้า /orders/[id] → เปิดการเชื่อมต่อ Socket.io รอรับอัปเดต
+5. แอดมิน/ไรเดอร์เปลี่ยนสถานะ → เซิร์ฟเวอร์ยิง event ผ่าน socket
+   → หน้าติดตามออเดอร์ของลูกค้าอัปเดตสดทันที</pre>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>7. การรันโปรเจกต์ (สรุปสั้น)</h2>
+<pre>npm install                # ติดตั้งไลบรารีทั้งหมด
+docker start moo-pg        # เปิดฐานข้อมูล PostgreSQL (รันใน Docker)
+npm run dev                # รันเว็บที่ http://localhost:3100</pre>
+<p>รายละเอียดตั้งค่าเต็ม (env, Google OAuth, seed ข้อมูล) → <code>docs/INSTALL.md</code></p>
+<p><strong>Deploy:</strong> ทุกครั้งที่ push โค้ดขึ้น GitHub branch <code>main</code> → Vercel ดึงไปสร้าง
+(build) และขึ้นเว็บจริงให้อัตโนมัติ (CI/CD แบบง่าย ไม่ต้อง config เพิ่ม)</p>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+<h2>8. สรุปจุดเด่นทางเทคนิค (สำหรับอธิบาย/นำเสนอ)</h2>
+<ul>
+  <li><strong>Full-stack ในโปรเจกต์เดียว</strong> — ไม่แยก backend/frontend คนละที่</li>
+  <li><strong>Type-safe ทั้งระบบ</strong> — TypeScript + Prisma + Zod ตรวจชนิดข้อมูลตั้งแต่ฐานข้อมูลถึงหน้าจอ ลดบั๊กจากข้อมูลผิดรูปแบบ</li>
+  <li><strong>ราคาคำนวณฝั่งเซิร์ฟเวอร์เสมอ</strong> — ป้องกันการปลอมแปลงราคาจากฝั่งไคลเอนต์</li>
+  <li><strong>Real-time ด้วย WebSocket</strong> — ไม่ใช่การ polling (ถามซ้ำๆ) ที่สิ้นเปลือง</li>
+  <li><strong>แผนที่จริงไม่ง้อ API key</strong> — ใช้ Leaflet + OpenStreetMap/CARTO แทน Google Maps ที่ต้องผูกบัตรเครดิต</li>
+  <li><strong>Mobile-first + Responsive</strong> — ใช้งานได้ทั้งมือถือและเดสก์ท็อป</li>
+  <li><strong>Design system เดียวทั้งเว็บ</strong> — โทนสี/ฟอนต์กำหนดจากส่วนกลาง (<code>tailwind.config.ts</code>) ไม่ปะติดปะต่อ</li>
+</ul>
+</div>
+
+<footer>SUKORN NONMA — Project Documentation</footer>
+
+</body>
+</html>
