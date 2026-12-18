@@ -1,8 +1,8 @@
-# Auto-start: Postgres (Docker) + Next dev server. Launched by the SessionStart
+﻿# Auto-start: Postgres (Docker) + Next dev server. Launched by the SessionStart
 # hook in .claude/settings.json. Safe to run twice — exits if the dev server is
 # already up.
 $ErrorActionPreference = "SilentlyContinue"
-Set-Location "C:\Users\Deep\moo-kratha-delivery"
+Set-Location (Split-Path -Parent $PSScriptRoot)
 
 # already running? bail out so we don't start a second server on port 3100
 try {

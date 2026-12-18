@@ -8,6 +8,7 @@
     "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
+    "menu:sync": "tsx --env-file=.env scripts/sync-menu.ts",
     "gen:images": "tsx scripts/gen-images.ts",
     "test": "tsx src/lib/__tests__/pricing.test.ts"
   },
