@@ -29,7 +29,13 @@ function RegisterForm() {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       setBusy(false);
-      setError(data.error ?? "สมัครสมาชิกไม่สำเร็จ");
+      const fieldMsg =
+        data.error && typeof data.error === "object" && data.error.fieldErrors
+          ? Object.values(data.error.fieldErrors as Record<string, string[] | undefined>)
+              .flat()
+              .find((m): m is string => typeof m === "string")
+          : undefined;
+      setError(typeof data.error === "string" ? data.error : fieldMsg ?? "สมัครสมาชิกไม่สำเร็จ");
       return;
     }
     const login = await signIn("credentials", { email: form.email, password: form.password, redirect: false });

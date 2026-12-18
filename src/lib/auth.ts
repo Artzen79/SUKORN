@@ -9,6 +9,7 @@ import { loginSchema } from "@/lib/validation/auth";
 import { SUPER_ADMIN_EMAIL } from "@/lib/roles";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
